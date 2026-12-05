@@ -9,3 +9,4 @@ class Usuario(models.Model):
     correo_personal = models.EmailField(unique=True) 
     telefono = models.CharField(max_length=15) 
     direccion = models.CharField(max_length=100)
+    estado = models.BooleanField(default=True)

@@ -22,6 +22,14 @@ def usuarios(request):
 
     return HttpResponse(template.render(context, request))
 
+def detalle_usuario(request, usuario_id):
+    usuario = Usuario.objects.get(id=usuario_id)
+    template = loader.get_template('detalle_usuario.html')
+    context = {
+        'usuario': usuario
+    }
+    return HttpResponse(template.render(context, request))
+
     
     
     
