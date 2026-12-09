@@ -1,5 +1,4 @@
 from tempfile import template
-
 from django.http import HttpResponse, request
 from django.shortcuts import render
 from django.template import context, loader
@@ -12,7 +11,7 @@ def saludar(request):
     template = loader.get_template('saludar.html') 
     return HttpResponse(template.render())
 
-
+# 1. Vista para listar todos los usuarios
 def usuarios(request):
     template = loader.get_template('usuarios.html')
     usuarios = Usuario.objects.all().values()
@@ -23,6 +22,7 @@ def usuarios(request):
 
     return HttpResponse(template.render(context, request))
 
+# 2. Vista para mostrar el detalle de un único usuario según su ID
 def detalle_usuario(request, usuario_id):
     usuario = Usuario.objects.get(id=usuario_id)
     template = loader.get_template('detalle_usuario.html')
