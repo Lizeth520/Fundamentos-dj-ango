@@ -17,7 +17,8 @@ def usuarios(request):
     template = loader.get_template('usuarios.html')
     usuarios = Usuario.objects.all().values()
     context = {
-        'usuarios_html': usuarios
+        'usuarios_html': usuarios,
+        'total_usuarios': usuarios.count()
     }
 
     return HttpResponse(template.render(context, request))
